@@ -1421,7 +1421,7 @@ function parseMediaLink(url) {
             }
 
         case 'odysee.com':
-            const format = new RegExp('/@(?<user>[^:]+)(?::\\w)?/(?<video>[^:]+)');
+            const format = new RegExp('^/@(?<user>[^/?#]+?)/(?<video>[^/?#]+)');
             if(format.test(data.pathname)){
                 const {user,video} = (data.pathname.match(format)['groups']);
                 return { type: 'od', id: `${user};${video}` }
